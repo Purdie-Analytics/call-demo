@@ -1,5 +1,7 @@
 # Call Insights
 
+**Live demo:** https://purdie-analytics.github.io/call-demo/ (the "Ask your data" page needs the local API server, see below)
+
 A dashboard where a business can review the calls its AI voice agent handled: headline metrics, trends, topic
 breakdowns, and a searchable call log with a full transcript and analysis for every call.
 
@@ -23,6 +25,40 @@ npm run build      # production build in dist/
   (click a point to jump to that turn), the outcome, topic and flags. Use ← and → to step through the filtered list.
 
 Filters are kept in the URL, so any view can be bookmarked or shared.
+
+## Ask your data (AI demo)
+
+The **Ask** page (`/ask`) lets you ask questions about the calls in plain English, for example "Which topics have the
+highest escalation rate?". Claude turns the question into SQL and runs it against the call data. It then answers in
+a few sentences, with a chart when one helps, the result table and the SQL it used.
+
+It needs a small local API (`server/`) and an Anthropic API key:
+
+```bash
+echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env.local   # git-ignored; never commit it
+npm run dev:all                                     # API on :8787 + app on http://localhost:5173
+```
+
+`npm run server` starts only the API. Vite proxies `/api` to it. Without a key, the page shows "Add
+ANTHROPIC_API_KEY to .env.local to enable this demo" and the rest of the app works as usual.
+
+How it works: on startup the server loads `public/data/calls.json` into an in-memory SQLite table (`node:sqlite`,
+no native dependencies), with extra columns such as `week`, `hour`, `contained` and `upset`. `POST /api/ask` runs a
+Claude tool-use loop. Claude can call `run_sql` up to 4 times, then must answer through a `final_answer` tool. The
+server checks that answer. It re-runs the final SQL itself, so the table always comes from the database and never
+from text the model wrote. Queries run in a child process that only allows `SELECT`, adds a row limit and stops any
+query after 4 seconds.
+
+Optional settings in `.env.local`:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ASK_MODEL` | `claude-opus-5-5` | Claude model |
+| `ASK_EFFORT` | `low` | Effort level (`low`, `medium`, `high`). Higher is slower but more careful |
+| `ASK_SPEED` | (unset) | `fast` turns on fast mode for lower latency, at a higher price per token |
+| `PORT` | `8787` | API port. If you change it, also change the proxy in `vite.config.ts` |
+
+The static build (`npm run build`) does not include the API. The Ask page needs the server running next to it.
 
 ## Data
 

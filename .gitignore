@@ -27,3 +27,12 @@ dist-ssr
 data/raw/
 scripts/.venv/
 __pycache__/
+
+# Sigma API credentials (never commit)
+.env.sigma
+
+# Ask your data: Anthropic API key (never commit)
+.env.local
+
+# Sigma CSV exports (regenerate with scripts/export_sigma.py)
+sigma/
