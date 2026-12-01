@@ -78,6 +78,9 @@ export default function Home() {
           Dashboards, AI and forecasting built on real and sample data. The web apps run here; the Sigma workbooks open
           in your Sigma account and query the warehouse live.
         </p>
+        <a className="hub-videos" href={`${import.meta.env.BASE_URL}videos/`}>
+          ▶ Watch the demo videos
+        </a>
       </header>
 
       <div className="hub-grid">

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Purdie Analytics · Demo videos</title>
+<meta name="description" content="Short narrated walkthroughs of five Purdie Analytics demos: AI call insights, a what-if planner, and live Sigma dashboards." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Purdie Analytics · Demo videos" />
+<meta property="og:description" content="Five short narrated walkthroughs: AI call insights, a what-if planner, and live Sigma dashboards. Start with the 7-minute full tour." />
+<meta property="og:url" content="https://purdie-analytics.github.io/call-demo/videos/" />
+<meta property="og:image" content="https://purdie-analytics.github.io/call-demo/videos/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f9f9f7; --surface: #ffffff; --ink: #0b0b0b; --ink-2: #52514e; --muted: #7a7873;
+    --border: rgba(11,11,11,.1); --accent: #2a78d6; --accent-ink: #1c5cab; --wash: rgba(42,120,214,.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; --page: #0d0d0d; --surface: #1a1a19; --ink: #f0efec; --ink-2: #c3c2b7; --muted: #8f8d86;
+      --border: rgba(255,255,255,.1); --accent: #3987e5; --accent-ink: #86b6ef; --wash: rgba(57,135,229,.16); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 56px; }
+  .eyebrow { color: var(--accent-ink); font-weight: 600; font-size: 13px; margin: 0 0 6px; }
+  h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  .lede { color: var(--ink-2); max-width: 720px; margin: 10px 0 24px; font-size: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b1424; }
+  .meta { padding: 14px 16px 16px; }
+  .meta h2 { font-size: 17px; margin: 0 0 4px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .meta p { margin: 0; color: var(--ink-2); }
+  .len { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .tag { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--wash); color: var(--accent-ink); }
+  .feature { margin-bottom: 20px; }
+  .feature .meta h2 { font-size: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 28px; padding: 10px 16px; border-radius: 10px;
+    background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 20px; max-width: 760px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Purdie Analytics · Demo videos</p>
+  <h1>See what we build, in a few minutes</h1>
+  <p class="lede">Narrated walkthroughs of our demos: AI that answers support calls, a planner that turns “what if” into a business case, and live Sigma dashboards. Start with the full tour, or jump to one.</p>
+
+  <section class="card feature">
+    <video controls preload="metadata" playsinline poster="00-full-tour.jpg" src="00-full-tour.mp4"></video>
+    <div class="meta">
+      <h2>The full tour <span class="len">6:41</span></h2>
+      <p>All five demos back to back.</p>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <video controls preload="metadata" playsinline poster="0-start-here-demo-hub.jpg" src="0-start-here-demo-hub.mp4"></video>
+      <div class="meta">
+        <h2>Start here: the demo hub <span class="len">0:50</span></h2>
+        <p>What the six demos are, and where each one lives.</p>
+      </div>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline poster="1-call-insights-dashboard.jpg" src="1-call-insights-dashboard.mp4"></video>
+      <div class="meta">
+        <h2>Call insights dashboard <span class="tag">Web app</span> <span class="len">1:29</span></h2>
+        <p>How well an AI phone agent handles support calls, from the headline numbers down to a single conversation.</p>
+      </div>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline poster="2-what-if-planner.jpg" src="2-what-if-planner.mp4"></video>
+      <div class="meta">
+        <h2>What-if planner <span class="tag">Web app</span> <span class="len">1:44</span></h2>
+        <p>If the AI gets better, how many staff do we need next quarter, and what do we save?</p>
+      </div>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline poster="4-sigma-sales-performance.jpg" src="4-sigma-sales-performance.mp4"></video>
+      <div class="meta">
+        <h2>Sales performance <span class="tag">Sigma</span> <span class="len">1:30</span></h2>
+        <p>An executive sales view across 200 stores, compared with the previous period, live from the database.</p>
+      </div>
+    </section>
+    <section class="card">
+      <video controls preload="metadata" playsinline poster="5-sigma-anomaly-monitor.jpg" src="5-sigma-anomaly-monitor.mp4"></video>
+      <div class="meta">
+        <h2>Revenue anomaly monitor <span class="tag">Sigma</span> <span class="len">1:09</span></h2>
+        <p>Flags unusual days automatically, and shows what changed.</p>
+      </div>
+    </section>
+  </div>
+
+  <a class="cta" href="../">Try the live demo →</a>
+  <p class="note">Demo data only: Union Mobile is a fictional phone company (synthetic Talkmap call corpus, MIT licence) and the store data is Sigma’s Plugs Electronics sample. Costs in the planner are illustrative.</p>
+</main>
+</body>
+</html>

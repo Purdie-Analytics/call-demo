@@ -110,3 +110,18 @@
     font-size: 24px;
   }
 }
+.hub-videos {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hub-videos:hover {
+  filter: brightness(1.08);
+}
