@@ -1,6 +1,6 @@
 # Call Insights
 
-**Live demo:** https://purdie-analytics.github.io/call-demo/ (the "Ask your data" page needs the local API server, see below)
+**Live demo:** https://purdie-analytics.github.io/call-demo/ ("Ask your data" is hidden there because it needs the local API server, see below)
 
 A dashboard where a business can review the calls its AI voice agent handled: headline metrics, trends, topic
 breakdowns, and a searchable call log with a full transcript and analysis for every call.
@@ -58,7 +58,9 @@ Optional settings in `.env.local`:
 | `ASK_SPEED` | (unset) | `fast` turns on fast mode for lower latency, at a higher price per token |
 | `PORT` | `8787` | API port. If you change it, also change the proxy in `vite.config.ts` |
 
-The static build (`npm run build`) does not include the API. The Ask page needs the server running next to it.
+The static build (`npm run build`) does not include the API, so it leaves out the Ask page, its menu item and its card on
+the hub. They always show in `npm run dev`. If you host the API next to the build, set `VITE_ENABLE_ASK=true` when building
+to bring them back (`src/lib/features.ts`).
 
 ## Data
 

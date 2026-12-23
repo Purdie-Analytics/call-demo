@@ -1,6 +1,7 @@
 import { BrowserRouter, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { useCalls } from './lib/data'
 import type { DataContext } from './lib/context'
+import { ASK_ENABLED } from './lib/features'
 import { Icon, ThemeToggle } from './components/ui'
 import Home from './pages/Home'
 import Overview from './pages/Overview'
@@ -53,10 +54,12 @@ function Layout() {
             <Icon name="sliders" />
             <span>What-if planner</span>
           </NavLink>
-          <NavLink to="/ask">
-            <Icon name="sparkle" />
-            <span>Ask your data</span>
-          </NavLink>
+          {ASK_ENABLED && (
+            <NavLink to="/ask">
+              <Icon name="sparkle" />
+              <span>Ask your data</span>
+            </NavLink>
+          )}
         </div>
         <div className="sidebar-foot">
           <ThemeToggle />
@@ -84,7 +87,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="dashboard" element={<Overview />} />
           <Route path="planner" element={<Planner />} />
-          <Route path="ask" element={<Ask />} />
+          {ASK_ENABLED && <Route path="ask" element={<Ask />} />}
           <Route path="calls" element={<CallsPage />} />
           <Route path="calls/:id" element={<CallDetail />} />
           <Route path="*" element={<div className="empty">Page not found.</div>} />

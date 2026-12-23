@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/ui'
+import { ASK_ENABLED } from '../lib/features'
 import './home.css'
 
 const SIGMA_SALES =
@@ -17,7 +18,7 @@ interface Demo {
   data: string
 }
 
-const DEMOS: Demo[] = [
+const ALL_DEMOS: Demo[] = [
   {
     title: 'Ask your data',
     pitch: 'Type a business question in plain English and get an answer, a chart and the SQL behind it.',
@@ -68,12 +69,15 @@ const DEMOS: Demo[] = [
   },
 ]
 
+const DEMOS = ALL_DEMOS.filter((d) => ASK_ENABLED || d.to !== '/ask')
+const COUNT = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][DEMOS.length] ?? DEMOS.length
+
 export default function Home() {
   return (
     <div className="hub">
       <header className="hub-head">
         <p className="hub-eyebrow">Purdie Analytics · Demo hub</p>
-        <h1>Six ways we turn data into decisions</h1>
+        <h1>{COUNT} ways we turn data into decisions</h1>
         <p className="hub-lede">
           Dashboards, AI and forecasting built on real and sample data. The web apps run here; the Sigma workbooks open
           in your Sigma account and query the warehouse live.
